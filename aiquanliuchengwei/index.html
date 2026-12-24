@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai全流程微短剧上线_全流程AI短剧制作平台_微短剧一键成片发布</title>
+<meta name="description" content="ai全流程微短剧上线平台，从剧本策划、分镜生成、数字人表演到配音剪辑一键成片，支持竖屏微短剧批量上线与多平台分发。">
+<meta name="keywords" content="ai全流程微短剧上线,AI短剧制作,微短剧一键成片,数字人短剧,AI剧本生成">
+<link rel="canonical" href="https://www.aidramafullflow.cn/">
+<meta property="og:title" content="ai全流程微短剧上线">
+<meta property="og:description" content="ai全流程微短剧上线平台，剧本到成片全链路打通，助力微短剧高效上线。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#3b2fd6;
+  --brand-2:#6b5cff;
+  --accent:#f0a13a;
+  --ink:#13152b;
+  --ink-2:#3b3f5c;
+  --muted:#6d7392;
+  --line:#e2e4f0;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --ok:#1f9d63;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(19,21,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  font-size:clamp(15px,1.6vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em}
+h2{font-size:clamp(1.4rem,2.8vw,2.1rem)}
+h3{font-size:clamp(1.05rem,2vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:clamp(1.05rem,2.2vw,1.3rem);
+  color:var(--brand);letter-spacing:.5px;white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+nav{margin-left:auto}
+nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+nav a{
+  display:block;padding:.45rem .8rem;border-radius:10px;
+  color:var(--ink-2);font-size:.95rem;font-weight:500;
+}
+nav a:hover{background:#eef0ff;color:var(--brand);text-decoration:none}
+nav a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;
+  border:0;border-radius:10px;padding:.5rem .75rem;font-size:1rem;cursor:pointer;
+}
+
+/* 按钮 */
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:999px;
+  font-weight:600;border:1px solid transparent;cursor:pointer;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+  font-size:.95rem;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(59,47,214,.28)}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#d6d9f5}
+.btn-ghost:hover{background:#eef0ff;transform:translateY(-2px);text-decoration:none}
+
+/* 首屏 */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 500px at 85% -10%,#d9d5ff 0%,transparent 60%),
+             radial-gradient(900px 480px at 0% 110%,#ffe7c6 0%,transparent 55%),
+             linear-gradient(180deg,#ffffff 0%,#f6f7fc 100%);
+  padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+.hero .tag{
+  display:inline-block;background:#fff;border:1px solid #d6d9f5;color:var(--brand);
+  border-radius:999px;padding:.25rem .85rem;font-size:.82rem;font-weight:600;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.75rem,4.4vw,3rem);letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,#ffe1b3 62%)}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1rem,1.9vw,1.12rem);max-width:36em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+.stat b{display:block;font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--brand)}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,5.5vw,4rem) 0}
+.sec-head{max-width:44em;margin-bottom:2rem}
+.sec-head .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase}
+.sec-head p{color:var(--muted);margin-bottom:0}
+
+/* 流程 */
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+.flow-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.flow-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cfd2f2}
+.flow-card .num{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:#eef0ff;color:var(--brand);font-weight:800;margin-bottom:.8rem;
+}
+.flow-card p{font-size:.92rem;color:var(--muted);margin-bottom:0}
+
+/* 筛选与卡片 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem 1rem;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:500;
+  transition:all .2s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search{
+  margin-left:auto;display:flex;gap:.5rem;
+}
+.search input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;
+  font-size:.9rem;min-width:180px;background:#fff;color:var(--ink);
+}
+.search input:focus{border-color:var(--brand)}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;
+}
+.case:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.case figure{margin:0;overflow:hidden;background:#eef0ff}
+.case figure img{aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease}
+.case:hover figure img{transform:scale(1.05)}
+.case-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.case-body h3{font-size:1.05rem;margin-bottom:.35rem}
+.case-body p{font-size:.9rem;color:var(--muted);flex:1}
+.case-meta{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--muted);margin-top:.6rem}
+.case-meta .badge{background:#eef0ff;color:var(--brand);border-radius:6px;padding:.1rem .5rem;font-weight:600}
+.like-btn{
+  margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.25rem .7rem;font-size:.82rem;cursor:pointer;color:var(--ink-2);
+  transition:all .2s ease;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn.liked{background:#fff2e0;border-color:var(--accent);color:#b9701a;font-weight:600}
+.empty{color:var(--muted);padding:1.5rem;text-align:center;display:none}
+
+/* 能力区 */
+.cap-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.cap-layout figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.cap-list{list-style:none;padding:0;margin:1rem 0 0}
+.cap-list li{
+  padding-left:1.9rem;position:relative;margin-bottom:.75rem;color:var(--ink-2);font-size:.95rem;
+}
+.cap-list li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  width:1.35rem;height:1.35rem;border-radius:50%;background:#e6f6ee;color:var(--ok);
+  display:grid;place-items:center;font-size:.75rem;font-weight:800;
+}
+
+/* 评论/点赞数 */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.4rem}
+.tool-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;
+  font-size:.88rem;cursor:pointer;color:var(--ink-2);transition:all .2s ease;
+}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tool-btn.saved{background:#eef0ff;border-color:var(--brand);color:var(--brand);font-weight:600}
+.comment-box{display:none;margin-top:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem}
+.comment-box.open{display:block}
+.comment-box ul{list-style:none;padding:0;margin:0}
+.comment-box li{border-bottom:1px dashed var(--line);padding:.7rem 0;font-size:.92rem;color:var(--ink-2)}
+.comment-box li:last-child{border-bottom:0}
+.comment-box li b{color:var(--brand)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:820px}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.2rem .2rem;
+}
+.faq summary{
+  cursor:pointer;padding:.9rem 1.1rem;font-weight:600;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq .answer{padding:0 1.1rem 1rem;color:var(--muted);font-size:.93rem}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,var(--brand) 0%,#5b4bff 55%,#8a6bff 100%);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+  box-shadow:0 18px 40px rgba(59,47,214,.3);
+}
+.cta h2{color:#fff}
+.cta p{color:#e6e3ff;margin-bottom:0}
+.cta .btn-primary{background:#fff;color:var(--brand);box-shadow:none}
+.cta .btn-primary:hover{background:#f0eeff}
+
+/* footer */
+footer{background:#13152b;color:#c5c8e2;padding:clamp(2rem,4vw,3rem) 0 1.5rem;margin-top:1rem}
+footer a{color:#cfd2f2}
+footer a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.foot-grid h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+.foot-grid li{margin-bottom:.45rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;color:#8f93b5;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(59,47,214,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:70;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .cap-layout{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.6rem 4vw 1rem}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:.1rem}
+  nav a{padding:.7rem .9rem}
+  .stats{grid-template-columns:1fr}
+  .search{margin-left:0;width:100%}
+  .search input{flex:1;min-width:0}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding-top:1.8rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ai全流程微短剧上线",
+  "url":"https://www.aidramafullflow.cn/",
+  "description":"ai全流程微短剧上线平台，覆盖剧本、分镜、数字人表演、配音剪辑与多平台发布的全链路制作服务。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"ai全流程微短剧上线工作室",
+    "url":"https://www.aidramafullflow.cn/"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap inner">
+    <a class="logo" href="#top">ai全流程微短剧<span>上线</span></a>
+    <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰ 菜单</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#flow">上线流程</a></li>
+        <li><a href="#cases">案例库</a></li>
+        <li><a href="#capability">制作能力</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">脚本 · 分镜 · 表演 · 配音 · 发布</span>
+        <h1><em>ai全流程微短剧上线</em>，从一句话剧本到多平台成片发布</h1>
+        <p class="lead">把过去需要编剧、导演、摄影、演员、后期拼起来的漫长链路收进一条流水线：ai全流程微短剧上线平台以剧本理解为核心，自动生成分镜、驱动数字人表演、匹配配音与音效，最终输出符合竖屏播放规范的成片，并支持一键分发到短剧剧场、内容社区与品牌账号。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases">查看上线案例</a>
+          <a class="btn btn-ghost" href="#flow">了解全流程</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>6 步</b><span>剧本到成片的完整链路</span></div>
+          <div class="stat"><b>72 小时</b><span>单部微短剧标准交付周期</span></div>
+          <div class="stat"><b>9 端</b><span>分发渠道同步适配</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=70" alt="ai全流程微短剧上线制作中的竖屏微短剧拍摄与数字人合成画面" loading="eager" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Workflow</div>
+        <h2>ai全流程微短剧上线：六个环节，一条链路</h2>
+        <p>每个环节都保留人工审校节点，既保证效率，也保证剧情逻辑与人物一致性。下面拆解一条微短剧从立项到正式上线的完整轨迹。</p>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-card">
+          <div class="num">01</div>
+          <h3>剧本与爽点设计</h3>
+          <p>输入题材、人设与情绪曲线，系统生成分集大纲，标注冲突点、反转点与钩子位置，方便编剧快速定稿。</p>
+        </article>
+        <article class="flow-card">
+          <div class="num">02</div>
+          <h3>分镜与镜头语言</h3>
+          <p>根据剧本自动拆分镜头，给出景别、运镜与时长建议，竖屏构图优先保证人物面部与关键道具的清晰度。</p>
+        </article>
+        <article class="flow-card">
+          <div class="num">03</div>
+          <h3>数字人表演驱动</h3>
+          <p>为角色绑定形象与声线，情绪标签驱动表情与口型，同一角色跨集保持外形与服装连续统一。</p>
+        </article>
+        <article class="flow-card">
+          <div class="num">04</div>
+          <h3>配音与音效合成</h3>
+          <p>多音色配音，自动对齐台词时长，叠加环境音与转场音效，输出带字幕的规范音轨。</p>
+        </article>
+        <article class="flow-card">
+          <div class="num">05</div>
+          <h3>剪辑与成片输出</h3>
+          <p>自动套用节奏模板，控制单集时长与集尾悬念，导出适配竖屏与横屏的多种画幅版本。</p>
+        </article>
+        <article class="flow-card">
+          <div class="num">06</div>
+          <h3>审核与多端上线</h3>
+          <p>内容合规自检后进入发布队列，标题、封面、简介同步生成，一键推送至剧场与品牌渠道。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例库：筛选 + 搜索 + 点赞 -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cases</div>
+        <h2>近期上线的微短剧项目一览</h2>
+        <p>按题材筛选或直接搜索关键词，看看ai全流程微短剧上线在不同赛道上的实际表现。点击爱心可以为喜欢的项目点赞。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="题材筛选">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="都市" aria-pressed="false">都市情感</button>
+        <button class="chip" data-cat="古装" aria-pressed="false">古装权谋</button>
+        <button class="chip" data-cat="悬疑" aria-pressed="false">悬疑推理</button>
+        <button class="chip" data-cat="科幻" aria-pressed="false">科幻设定</button>
+        <div class="search">
+          <input type="search" id="q" placeholder="搜索剧名或题材" aria-label="搜索微短剧项目">
+        </div>
+      </div>
+
+      <div class="case-grid" id="caseGrid">
+        <article class="case" data-cat="都市" data-title="重返甲方的第三十次提案">
+          <figure><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=70" alt="都市职场题材微短剧上线案例：重返甲方的第三十次提案 城市楼宇画面" loading="lazy" width="600" height="375"></figure>
+          <div class="case-body">
+            <h3>重返甲方的第三十次提案</h3>
+            <p>24 集职场复仇线，前 15 秒抛出悬念钩子，全剧通过 ai 全流程生成分镜与数字人表演，上线首周进入剧场热榜。</p>
+            <div class="case-meta">
+              <span class="badge">都市情感</span><span>24 集</span>
+              <button class="like-btn" aria-label="为重返甲方的第三十次提案点赞">♥ 1286</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="古装" data-title="长安夜审">
+          <figure><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=70" alt="古装权谋题材微短剧上线案例：长安夜审 夜色古都氛围画面" loading="lazy" width="600" height="375"></figure>
+          <div class="case-body">
+            <h3>长安夜审</h3>
+            <p>以公堂对话为核心的强台词戏，靠镜头切换与声场变化撑住节奏，成本集中投放于服化道质感。</p>
+            <div class="case-meta">
+              <span class="badge">古装权谋</span><span>18 集</span>
+              <button class="like-btn" aria-label="为长安夜审点赞">♥ 942</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="悬疑" data-title="第七号回声">
+          <figure><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=600&q=70" alt="悬疑推理题材微短剧上线案例：第七号回声 暗调走廊氛围画面" loading="lazy" width="600" height="375"></figure>
+          <div class="case-body">
+            <h3>第七号回声</h3>
+            <p>单元剧结构，每集三分钟一个完整推理闭环，片尾以悬念收束，适合碎片化追更场景。</p>
+            <div class="case-meta">
+              <span class="badge">悬疑推理</span><span>12 集</span>
+              <button class="like-btn" aria-label="为第七号回声点赞">♥ 1563</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="科幻" data-title="云端记忆管理局">
+          <figure><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" alt="科幻设定题材微短剧上线案例：云端记忆管理局 电子线路与未来感画面" loading="lazy" width="600" height="375"></figure>
+          <div class="case-body">
+            <h3>云端记忆管理局</h3>
+            <p>依托数字场景与虚拟调度完成高概念画面，剧本阶段即明确每集的信息密度与视觉记忆点。</p>
+            <div class="case-meta">
+              <span class="badge">科幻设定</span><span>16 集</span>
+              <button class="like-btn" aria-label="为云端记忆管理局点赞">♥ 1104</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="都市" data-title="凌晨两点的外卖站">
+          <figure><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=70" alt="都市情感题材微短剧上线案例：凌晨两点的外卖站 夜间街景画面" loading="lazy" width="600" height="375"></figure>
+          <div class="case-body">
+            <h3>凌晨两点的外卖站</h3>
+            <p>群像温暖叙事，靠生活化台词与实景细节取胜，上线后由用户自发二次剪辑扩散。</p>
+            <div class="case-meta">
+              <span class="badge">都市情感</span><span>20 集</span>
+              <button class="like-btn" aria-label="为凌晨两点的外卖站点赞">♥ 878</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="悬疑" data-title="消失的最后一站">
+          <figure><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=70" alt="悬疑推理题材微短剧上线案例：消失的最后一站 站台与光影画面" loading="lazy" width="600" height="375"></figure>
+          <div class="case-body">
+            <h3>消失的最后一站</h3>
+            <p>线性时间叙事叠加多视角证词，审核前完成字幕与音轨的逐句校对，确保听感与字幕一致。</p>
+            <div class="case-meta">
+              <span class="badge">悬疑推理</span><span>14 集</span>
+              <button class="like-btn" aria-label="为消失的最后一站点赞">♥ 731</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="empty">没有匹配的项目，试试更换题材筛选或简化搜索词。</p>
+
+      <div class="toolbar">
+        <button class="tool-btn" id="saveBtn" aria-pressed="false">☆ 收藏本页案例库</button>
+        <button class="tool-btn" id="commentBtn" aria-expanded="false">展开用户点评</button>
+        <button class="tool-btn" id="copyBtn">复制本页链接</button>
+        <button class="tool-btn" id="shareBtn">分享给搭档</button>
+      </div>
+
+      <div class="comment-box" id="commentBox">
+        <ul>
+          <li><b>制片小林</b>：把分镜环节前置后，前期沟通成本明显下降，微短剧上线节奏更稳了。</li>
+          <li><b>编剧阿远</b>：剧本大纲阶段能直接看到钩子分布，改稿次数少了一半，ai全流程微短剧上线的链路确实省心。</li>
+          <li><b>运营周姐</b>：同一部剧多画幅导出，渠道适配不用再单独返工，整体排期压缩得很明显。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 能力 -->
+  <section id="capability">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Capability</div>
+        <h2>支撑微短剧稳定上线的四项核心能力</h2>
+        <p>效率之外，微短剧更看重连续性、合规与可复用。以下能力决定了一部作品能否按计划完成制作并顺利进入分发环节。</p>
+      </div>
+      <div class="cap-layout">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="ai全流程微短剧上线制作团队在会议中审看分镜与成片节奏" loading="lazy" width="900" height="600">
+        </figure>
+        <div>
+          <h3>从一致性到可复用资产</h3>
+          <ul class="cap-list">
+            <li>角色一致性：同一角色的形象、服装与声线在整季内保持稳定，避免跨集割裂。</li>
+            <li>节奏模板：按题材调用不同节拍模板，控制单集时长与集尾悬念强度。</li>
+            <li>合规自检：台词、字幕与画面元素在发布前完成逐项核查，降低返工概率。</li>
+            <li>资产沉淀：分镜、素材与音轨统一入库，续作与同系列衍生可直接调用。</li>
+            <li>协作留痕：每一版修改都有记录，编剧、导演与运营可基于同一版本讨论。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>关于微短剧上线的常见问题</h2>
+        <p>以下是团队在实际项目中收到频率最高的几个疑问，覆盖周期、成本、一致性与分发四个维度。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>一部微短剧从立项到上线通常需要多久？</summary>
+          <div class="answer">标准流程下单部竖屏微短剧的交付周期约为 72 小时，其中剧本与分镜占去约三分之一时间。若项目涉及复杂的古装服化道或大规模群像，周期会相应延长，但全流程中的审核节点是固定的，便于排期。</div>
+        </details>
+        <details>
+          <summary>ai全流程微短剧上线如何保证角色不出戏？</summary>
+          <div class="answer">角色形象与声线在立项阶段就被绑定为固定资产，后续所有分集调用同一份档案，情绪标签只影响表情与语气而不改变人物外观，因此跨集的辨识度能够保持稳定。</div>
+        </details>
+        <details>
+          <summary>成片可以直接投放到不同平台吗？</summary>
+          <div class="answer">可以。系统会同时导出竖屏与横屏画幅，并按渠道规范生成封面、标题与简介的建议版本，分发时无需重新剪辑，只需在发布队列中确认对应渠道即可。</div>
+        </details>
+        <details>
+          <summary>成本主要体现在哪些环节？</summary>
+          <div class="answer">主要成本集中在剧本打磨、关键场景的视觉打磨以及后期的音画对齐上。流程化的部分替代了大量重复劳动，因此单集成本随集数增加而摊薄，系列化项目的性价比更为突出。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把你的微短剧想法，推进到上线</h2>
+          <p>无论是品牌定制短剧、连载剧场还是内容账号的系列化内容，都可以用同一条链路完成剧本、制作与分发，合作前可提供一份流程说明与排期建议。</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="#top">提交合作意向</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>ai全流程微短剧上线</h4>
+        <p style="font-size:.9rem;color:#9a9ec0">以剧本为核心、以链路为骨架的微短剧制作与分发服务，让每一部短剧都能按计划完成制作并顺利上线。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#flow">上线流程</a></li>
+          <li><a href="#cases">案例库</a></li>
+          <li><a href="#capability">制作能力</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务方向</h4>
+        <ul>
+          <li>微短剧剧本与分镜策划</li>
+          <li>数字人表演与配音合成</li>
+          <li>竖屏成片与多端分发</li>
+          <li>系列化内容资产沉淀</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ai全流程微短剧上线 工作室 · 全流程制作与发布服务</span>
+      <span>关键词：ai全流程微短剧上线 · 微短剧一键成片 · AI短剧制作</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰ 菜单';
+    }
+  });
+
+  // 导航高亮
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY+120,idx=0;
+    secs.forEach(function(s,i){ if(s&&s.offsetTop<=y) idx=i; });
+    links.forEach(function(a,i){ a.classList.toggle('active',i===idx); });
+    document.getElementById('toTop').classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+
+  // 筛选 + 搜索
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var q=document.getElementById('q');
+  var cards=[].slice.call(document.querySelectorAll('.case'));
+  var empty=document.getElementById('empty');
+  var cat='all';
+
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var okCat=(cat==='all'||c.dataset.cat===cat);
+      var okKw=(!kw||c.dataset.title.toLowerCase().indexOf(kw)>-1||c.dataset.cat.toLowerCase().indexOf(kw)>-1);
+      var show=okCat&&okKw;
+      c.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      cat=c.dataset.cat;
+      apply();
+    });
+  });
+  q.addEventListener('input',apply);
+
+  // 点赞数字变化
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      var n=parseInt(btn.textContent.replace(/[^\d]/g,''),10)||0;
+      n=liked?n+1:n-1;
+      btn.textContent='♥ '+n;
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+    });
+  });
+
+  // 收藏切换
+  var saveBtn=document.getElementById('saveBtn');
+  saveBtn.addEventListener('click',function(){
+    var on=saveBtn.classList.toggle('saved');
+    saveBtn.setAttribute('aria-pressed',on?'true':'false');
+    saveBtn.textContent=on?'★ 已收藏案例库':'☆ 收藏本页案例库';
+    showToast(on?'已加入收藏，可在个人列表查看':'已取消收藏');
+  });
+
+  // 评论展开
+  var commentBtn=document.getElementById('commentBtn'),box=document.getElementById('commentBox');
+  commentBtn.addEventListener('click',function(){
+    var open=box.classList.toggle('open');
+    commentBtn.setAttribute('aria-expanded',open?'true':'false');
+    commentBtn.textContent=open?'收起用户点评':'展开用户点评';
+  });
+
+  // 复制链接 / 分享
+  var toast=document.getElementById('toast'),timer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      showToast('请手动复制地址栏链接');
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('已生成分享提示，可将本页链接发给项目搭档');
+  });
+
+  // 回到顶部
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
